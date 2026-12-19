@@ -104,6 +104,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .ring::after{content:"";position:absolute;inset:12%;border-radius:50%;border:1px solid var(--line);box-shadow:0 0 30px rgba(255,138,0,.35) inset,0 0 30px rgba(255,138,0,.25)}
 @keyframes spin{to{transform:rotate(360deg)}}
 [data-state=thinking] .ring::before{animation-duration:1.1s}
+.vorb{width:min(86vw,350px);aspect-ratio:1;display:block;margin:-10px 0}
 .vb{display:flex;align-items:center;gap:4px;height:70px;position:relative;z-index:1;color:var(--ac2)}
 .vb i{display:block;width:4px;height:60px;border-radius:3px;background:currentColor;transform:scaleY(.12);opacity:.6}
 [data-state=listening] .vb i,[data-state=speaking] .vb i{animation:bar var(--d) ease-in-out infinite alternate;opacity:1}
@@ -183,7 +184,7 @@ const tts=SS?{
  listVoices:()=>voices().map(v=>({id:v.voiceURI,name:v.name+' ('+v.lang+')'})),
  defaultId:()=>{const v=pick('');return v?v.voiceURI:''},
  speak(text,o){o=o||{};return new Promise((res,rej)=>{SS.cancel();const u=new SpeechSynthesisUtterance(text);const v=pick(o.voice||'');if(v){u.voice=v;u.lang=v.lang}u.rate=o.rate||1;u.pitch=.85;
-  u.onstart=()=>emit('speaking');u.onend=()=>{emit('idle');res()};
+  u.onstart=()=>emit('speaking');u.onboundary=()=>{try{window.kyleBeat&&window.kyleBeat()}catch(e){}};u.onend=()=>{emit('idle');res()};
   u.onerror=e=>{emit('idle');(e.error==='canceled'||e.error==='interrupted')?res():rej({code:e.error})};SS.speak(u)})},
  stop(){SS.cancel();emit('idle')},onState(f){cbs.push(f)}}:null;
 if(SS)addEventListener('pointerdown',()=>{try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}catch(e){}},{once:true});
@@ -303,7 +304,7 @@ const lab=(t,el)=>{const w=h('div');w.append(h('span','lab',t),el);return w};
 
 /* ---------- router ---------- */
 const R={};const ORB={o:null};let stack=['home'],cur='home';
-function show(n,o){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));cur=n;if(ORB.o&&n!=='home')ORB.o.stop();if(R[n])R[n](o)}
+function show(n,o){if(ORB.v&&n!=='voice')ORB.v.stop();document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));cur=n;if(ORB.o&&n!=='home')ORB.o.stop();if(R[n])R[n](o)}
 function go(n,o){if(stack[stack.length-1]!==n)stack.push(n);show(n,o)}
 function back(){if(stack.length>1)stack.pop();show(stack[stack.length-1])}
 function refresh(){if(cur!=='chat'&&cur!=='voice'&&R[cur])R[cur]();updBell()}
@@ -317,53 +318,51 @@ const LABEL={idle:'',listening:"I'm listening…",thinking:'Thinking…',speakin
 function setState(s){$('app').dataset.state=s;orbS.target(s);if(cur==='voice')updVoice()}
 
 /* ---------- particle orb ---------- */
-const orbS={hue:32,speed:1,amp:0,T:{hue:32,speed:1,amp:0},target(s){this.T=s==='listening'?{hue:44,speed:1.6,amp:.4}:s==='thinking'?{hue:20,speed:3.2,amp:.2}:s==='speaking'?{hue:34,speed:1.4,amp:1}:{hue:32,speed:1,amp:0}}};
-function makeOrb(cv){
- const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,t=0,last=0,run=false;
+const orbS={hue:32,speed:1,vol:0,kick:0,swirl:0,mode:'idle',T:{hue:32,speed:1,swirl:0},_t:0,
+ target(s){this.mode=s;this.T=s==='listening'?{hue:44,speed:1.5,swirl:0}:s==='thinking'?{hue:20,speed:2.6,swirl:1}:s==='speaking'?{hue:34,speed:1.3,swirl:0}:{hue:32,speed:1,swirl:0}},
+ beat(){this.kick=1},
+ tick(dt){const m=this.mode;this._t+=dt;const t=this._t;let g=0;
+  if(m==='speaking'){const syl=Math.abs(Math.sin(t*10.5+Math.sin(t*3.1)*2)),word=Math.max(0,Math.sin(t*2.6+Math.sin(t*.9)*3)+.35);g=Math.min(1,(.18+.62*syl)*Math.min(1,word*1.6)+.12)}
+  else if(m==='listening')g=.2+.12*Math.sin(t*3.4)+.08*Math.sin(t*7.7);
+  else if(m==='thinking')g=.16+.08*Math.sin(t*5);
+  this.vol+=(Math.max(0,g)-this.vol)*Math.min(1,dt*(g>this.vol?18:7));this.kick=Math.max(0,this.kick-dt*5)}};
+window.kyleBeat=()=>orbS.beat();
+function makeOrb(cv,opt){
+ opt=opt||{};const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,t=0,last=0,run=false,ph=0;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const rings=[];for(let k=0;k<9;k++)rings.push({R:.2+k*.085,tx:(Math.random()-.5)*1.7,tz:(Math.random()-.5)*1.7,sp:(.18+Math.random()*.4)*(k%2?1:-1),n:80+k*48});
- const P=[];rings.forEach((r,k)=>{for(let i=0;i<r.n;i++)P.push({k,a:Math.random()*6.283,j:(Math.random()-.5)*.035,s:Math.random()<.25?2.6:1.5,al:.45+Math.random()*.55})});
- for(let i=0;i<520;i++){const u=Math.random()*2-1,a=Math.random()*6.283,rr=Math.cbrt(Math.random())*.95,s=Math.sqrt(1-u*u);P.push({k:-1,x:rr*s*Math.cos(a),y:rr*u,z:rr*s*Math.sin(a),s:Math.random()<.15?2.2:1.1,al:.3+Math.random()*.7})}
- const arcs=[{r:.93,w:3,a:0,l:1.7,sp:.25},{r:.84,w:2,a:2,l:2.4,sp:-.18},{r:.99,w:1.5,a:4,l:1.1,sp:.32},{r:.7,w:2.5,a:1,l:1.3,sp:-.4}];
+ const N=opt.n||1300,P=[];
+ for(let i=0;i<N;i++){const u=1-2*(i+.5)/N,a=i*2.399963,s=Math.sqrt(1-u*u);
+  const inner=Math.random()<.3,rr=inner?.2+Math.random()*.55:.82+Math.random()*.18;
+  P.push({x:s*Math.cos(a),y:u,z:s*Math.sin(a),r:rr,ph:Math.random()*6.283,s:Math.random()<.12?2.5:1.2+Math.random()*.6,al:.35+Math.random()*.65})}
  function size(){const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.max(10,r.width);H=Math.max(10,r.height);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
  const col=(a,l)=>'hsla('+orbS.hue.toFixed(0)+',100%,'+(l||58)+'%,'+a+')';
  function draw(){
   ctx.clearRect(0,0,W,H);
-  const cx=W/2,R0=Math.min(W*.42,H*.4),cy=H*.46,pulse=1+orbS.amp*.03*Math.sin(t*13),R=R0*pulse;
+  const plat=opt.platform!==false,cx=W/2,R0=Math.min(W*(plat?.4:.31),H*(plat?.38:.31)),cy=H*(plat?.46:.5),v=orbS.vol,k=orbS.kick,R=R0*(1+v*.06+k*.05);
   ctx.globalCompositeOperation='lighter';
-  /* platform */
-  const py=cy+R0*1.08;
-  const g=ctx.createRadialGradient(cx,py,0,cx,py,R0*1.3);g.addColorStop(0,col(.38,55));g.addColorStop(1,col(0,55));
-  ctx.save();ctx.translate(cx,py);ctx.scale(1,.16);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R0*1.3,0,6.283);ctx.fill();ctx.restore();
-  for(let i=0;i<5;i++){const rx=R0*(1.25-i*.17);ctx.strokeStyle=col(.5-i*.07,i?52:62);ctx.lineWidth=i?1:1.6;ctx.beginPath();ctx.ellipse(cx,py,rx,rx*.14,0,0,6.283);ctx.stroke()}
-  ctx.strokeStyle=col(.14,55);ctx.lineWidth=1;for(let i=0;i<28;i++){const a=i/28*6.283+t*.1;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*R0*.5,py+Math.sin(a)*R0*.07);ctx.lineTo(cx+Math.cos(a)*R0*1.25,py+Math.sin(a)*R0*.175);ctx.stroke()}
-  /* glow */
-  const gg=ctx.createRadialGradient(cx,cy,0,cx,cy,R*1.05);gg.addColorStop(0,col(.34,60));gg.addColorStop(.5,col(.08,50));gg.addColorStop(1,col(0,50));ctx.fillStyle=gg;ctx.beginPath();ctx.arc(cx,cy,R*1.05,0,6.283);ctx.fill();
-  /* spokes */
-  ctx.strokeStyle=col(.22,60);ctx.lineWidth=1;for(let i=0;i<16;i++){const a=i/16*6.283+t*.07*(i%2?1:-1),l=R*(.55+.4*((i*37)%10)/10);ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*R*.18,cy+Math.sin(a)*R*.18);ctx.lineTo(cx+Math.cos(a)*l,cy+Math.sin(a)*l);ctx.stroke()}
-  ctx.lineWidth=1;for(let i=0;i<3;i++){ctx.strokeStyle=col(.16,58);ctx.beginPath();ctx.ellipse(cx,cy,Math.max(1,R*Math.abs(Math.cos(t*.3+i*1.05))),R*.98,0,0,6.283);ctx.stroke()}
-  /* arcs */
-  arcs.forEach(A=>{const a0=A.a+t*A.sp;ctx.lineCap='round';ctx.strokeStyle=col(.22,55);ctx.lineWidth=A.w*3.5;ctx.beginPath();ctx.arc(cx,cy,R*A.r,a0,a0+A.l);ctx.stroke();ctx.strokeStyle=col(.9,64);ctx.lineWidth=A.w;ctx.beginPath();ctx.arc(cx,cy,R*A.r,a0,a0+A.l);ctx.stroke()});
-  /* particles */
-  const yaw=t*.35,cyw=Math.cos(yaw),syw=Math.sin(yaw);
-  const rc=rings.map(r=>({cx:Math.cos(r.tx),sx:Math.sin(r.tx),cz:Math.cos(r.tz),sz:Math.sin(r.tz)}));
-  for(const p of P){let x,y,z;
-   if(p.k>=0){const r=rings[p.k],q=rc[p.k],a=p.a+t*r.sp,x0=r.R*Math.cos(a),z0=r.R*Math.sin(a),y0=p.j;
-    const y1=y0*q.cx-z0*q.sx,z1=y0*q.sx+z0*q.cx;x=x0*q.cz-y1*q.sz;y=x0*q.sz+y1*q.cz;z=z1}
-   else{x=p.x;y=p.y;z=p.z}
-   const x3=x*cyw+z*syw,z3=-x*syw+z*cyw,al=p.al*(.4+.6*(z3+1)/2);
-   ctx.fillStyle=col(al,p.s>2?75:60);const s=p.s*(.8+.3*(z3+1));ctx.fillRect(cx+x3*R-s/2,cy+y*R-s/2,s,s)}
-  /* core */
-  const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,R*.2);cg.addColorStop(0,'rgba(255,240,210,.95)');cg.addColorStop(.35,col(.8,62));cg.addColorStop(1,col(0,50));ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cx,cy,R*.2,0,6.283);ctx.fill();
-  [[.115,2.4,.95],[.15,1.2,.6],[.085,1,.7]].forEach(([r,w,a])=>{ctx.strokeStyle=col(a,68);ctx.lineWidth=w;ctx.beginPath();ctx.arc(cx,cy,R*r,t*.8,t*.8+5);ctx.stroke()});
-  ctx.fillStyle='rgba(8,3,0,.9)';ctx.globalCompositeOperation='source-over';ctx.beginPath();ctx.arc(cx,cy,R*.05,0,6.283);ctx.fill();
+  if(plat){const py=cy+R0*1.12;
+   const g=ctx.createRadialGradient(cx,py,0,cx,py,R0*1.3);g.addColorStop(0,col(.38+v*.3,55));g.addColorStop(1,col(0,55));
+   ctx.save();ctx.translate(cx,py);ctx.scale(1,.16);ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,R0*1.3,0,6.283);ctx.fill();ctx.restore();
+   for(let i=0;i<5;i++){const rx=R0*(1.25-i*.17);ctx.strokeStyle=col(.5-i*.07,i?52:62);ctx.lineWidth=i?1:1.6;ctx.beginPath();ctx.ellipse(cx,py,rx,rx*.14,0,0,6.283);ctx.stroke()}}
+  const gg=ctx.createRadialGradient(cx,cy,0,cx,cy,R*(1.1+v*.25));gg.addColorStop(0,col(.3+v*.35,60));gg.addColorStop(.55,col(.07+v*.08,50));gg.addColorStop(1,col(0,50));ctx.fillStyle=gg;ctx.beginPath();ctx.arc(cx,cy,R*1.4,0,6.283);ctx.fill();
+  const yaw=t*.32,pit=.38+Math.sin(t*.2)*.12,cy1=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),amp=v*.34+k*.2,sw=orbS.swirl;
+  for(const p of P){
+   const d=1+amp*Math.sin(p.r*9-ph*6+p.ph)+.025*Math.sin(t*2+p.ph)*(1+v*4);
+   const rad=p.r*d;let x=p.x*rad,y=p.y*rad,z=p.z*rad;
+   if(sw){const w=sw*(1.2-p.r)*Math.sin(t)*.9,c=Math.cos(w),s=Math.sin(w),x2=x*c+z*s;z=-x*s+z*c;x=x2}
+   const x1=x*cy1+z*sy,z1=-x*sy+z*cy1,y2=y*cp-z1*sp,z2=y*sp+z1*cp,pr=1/(1-z2*.28);
+   const al=Math.min(1,p.al*(.3+.7*(z2+1)/2)*(1+v*.5)),sz=p.s*(.85+.25*(z2+1))*(1+v*.9+k*.5)*pr*.9;
+   ctx.fillStyle=col(al,58+v*18+(p.s>2?12:0));ctx.fillRect(cx+x1*R*pr-sz/2,cy+y2*R*pr-sz/2,sz,sz)}
+  const cg=ctx.createRadialGradient(cx,cy,0,cx,cy,R*(.2+v*.12));cg.addColorStop(0,'rgba(255,240,210,'+(.55+v*.4)+')');cg.addColorStop(.4,col(.55+v*.3,62));cg.addColorStop(1,col(0,50));ctx.fillStyle=cg;ctx.beginPath();ctx.arc(cx,cy,R*.4,0,6.283);ctx.fill();
+  ctx.globalCompositeOperation='source-over';
  }
  function loop(ts){if(!run)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-  for(const k of['hue','speed','amp'])orbS[k]+=(orbS.T[k]-orbS[k])*Math.min(1,dt*4);
-  t+=dt*orbS.speed;draw();requestAnimationFrame(loop)}
+  for(const q of['hue','speed','swirl'])orbS[q]+=(orbS.T[q]-orbS[q])*Math.min(1,dt*4);
+  orbS.tick(dt);t+=dt*orbS.speed;ph+=dt*(.4+orbS.vol*1.6);draw();requestAnimationFrame(loop)}
  new ResizeObserver(()=>{size();draw()}).observe(cv);size();draw();
  return{start(){if(reduce||run)return;run=true;last=performance.now();requestAnimationFrame(loop)},stop(){run=false},draw}
 }
+
 
 /* ---------- brain, voice in/out ---------- */
 let msgs=[],busy=false,sample=null,tts=null,dict=null,base='',autoSend=false,dmode='chat',vReply='',vText='';
@@ -534,17 +533,18 @@ R.chat=o=>{updSpk();const L=$('clog');
  if(!L.children.length){const hr=new Date().getHours();L.append(h('div','m kyle',(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+(prefs.name?', '+prefs.name:'')+'. What do you need?'))}
  $('cchips').hidden=msgs.length>0;L.scrollTop=1e9;
  if(o&&o.prompt)send(o.prompt);else if(o&&o.focus)setTimeout(()=>$('cinp').focus(),50)};
+let vorb=null;
 function buildVoice(){const s=$('s-voice');
- const bars=h('div','vb');for(let i=0;i<17;i++){const b=h('i');const m=Math.abs(8-i);b.style.setProperty('--d',(0.3+((i*37)%11)/20)+'s');b.style.setProperty('--dl',(i*0.05)+'s');b.style.height=(18+(9-m)*5)+'px';bars.append(b)}
+ const vcv=h('canvas','vorb');
  const vt=h('div','vt');vt.id='vt';const vr=h('div','vr');vr.id='vr';
  const sb=btn('stopb',()=>micStart('voice'),icon('stop'));sb.id='vstop';sb.setAttribute('aria-label','Start or stop listening');
- s.append(top(btn('rnd',()=>{if(dict&&$('app').dataset.state==='listening')dict.stop().catch(()=>{});if(tts&&tts.stop)tts.stop();back()},icon('back')),h('div','brand',h('b','','KYLE')),ph()),h('div','vwrap',h('div','ring',bars),vt,vr),sb)}
+ s.append(top(btn('rnd',()=>{if(dict&&$('app').dataset.state==='listening')dict.stop().catch(()=>{});if(tts&&tts.stop)tts.stop();back()},icon('back')),h('div','brand',h('b','','KYLE')),ph()),h('div','vwrap',vcv,vt,vr),sb);vorb=makeOrb(vcv,{platform:false,n:1500});ORB.v=vorb}
 function updVoice(){const st=$('app').dataset.state;const vt=$('vt'),vr=$('vr'),sb=$('vstop');if(!vt)return;
  if(!dict){vt.textContent='Dictation unavailable';vr.textContent='Voice input is not available in this browser. Type to Kyle in the chat instead.';sb.replaceChildren(icon('chat'));sb.onclick=()=>go('chat',{focus:1});return}
  vt.textContent=st==='listening'?"I'm listening…":st==='thinking'?'Thinking…':st==='speaking'&&!vReply?'':(vReply?'':'Tap to talk');
  vr.textContent=st==='listening'||st==='thinking'?vText:(vReply||'');
  sb.replaceChildren(icon(st==='listening'?'stop':'mic'))}
-R.voice=()=>updVoice();
+R.voice=()=>{updVoice();if(vorb){vorb.draw();vorb.start()}};
 
 /* ---------- screens ---------- */
 const scr=(n,...k)=>$('s-'+n).replaceChildren(...k);
