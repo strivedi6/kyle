@@ -13,13 +13,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#050302;--ink:#fff3e4;--dim:#a98a6a;--ac:#ff9a1f;--ac2:#ffc16a;--line:rgba(255,154,31,.28);--pan:rgba(255,140,30,.07);--pan2:rgba(18,9,3,.86)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.4 Montserrat,system-ui,-apple-system,sans-serif;overflow:hidden}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-input,select,textarea{font:500 16px Montserrat,system-ui,sans-serif;color:var(--ink)}
+input,select,textarea{font:500 16px -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--ink)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -39,7 +38,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .brand{text-align:center}
 .brand b{display:block;font-weight:300;font-size:25px;letter-spacing:.55em;margin-right:-.55em;line-height:1.1}
 .brand small{display:block;font-size:8.5px;letter-spacing:.5em;margin-right:-.5em;color:var(--ink);opacity:.85;margin-top:5px}
-.demo{display:inline-block;font:700 8px Montserrat,sans-serif;letter-spacing:.2em;border:1px solid var(--line);border-radius:6px;padding:2px 5px;color:var(--ac2);margin-top:4px}
+.demo{display:inline-block;font:700 8px -apple-system,sans-serif;letter-spacing:.2em;border:1px solid var(--line);border-radius:6px;padding:2px 5px;color:var(--ac2);margin-top:4px}
 .ttl{padding:2px 20px 8px}
 .ttl h1{font-weight:600;font-size:26px}
 .ttl p{color:var(--dim);font-size:13px;margin-top:2px}
@@ -153,6 +152,51 @@ textarea.in{min-height:170px;resize:vertical}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 
+<style>
+:root{--sab:env(safe-area-inset-bottom,0px);--navh:0px;--navw:0px}
+.scr{left:var(--navw);bottom:var(--navh)}
+.brand b,.ttl h1,.vt{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}
+.ttl h1{font-weight:700;font-size:32px;letter-spacing:-.02em}
+#nav{position:absolute;z-index:6;display:flex;background:rgba(14,7,2,.74);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px)}
+#nav button{display:flex;align-items:center;color:var(--dim);transition:color .2s,background .2s}
+#nav button .ic{font-size:24px}
+#nav button.on{color:var(--ac)}
+#nav .nb{display:none}
+.dg{border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;background:linear-gradient(160deg,rgba(255,154,31,.18),rgba(255,154,31,.04))}
+.dg h3{font-weight:700;font-size:19px;letter-spacing:-.01em}
+.dg .dsub{color:var(--dim);font-size:13px;margin:2px 0 10px}
+.dg .dtxt{white-space:pre-wrap;margin:10px 0 12px;font-size:16px;line-height:1.5}
+.dg .dopt{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px;font-size:13px;color:var(--ac2)}
+.dg .dopt label{display:flex;align-items:center;gap:6px}
+.dg .dbtns{display:flex;gap:8px;flex-wrap:wrap}
+.dg .dbtns .btn{flex:1;width:auto}
+input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
+.ev{display:flex;gap:12px;padding:10px 0;border-bottom:.5px solid var(--line)}.ev:last-child{border:0}
+.ev b{flex:none;width:62px;color:var(--ac2);font-weight:600;font-size:13px}.ev span{flex:1;font-size:15px}
+@media (max-width:899px){
+ :root{--navh:calc(56px + var(--sab))}
+ #nav{left:0;right:0;bottom:0;height:var(--navh);padding:6px 4px var(--sab);border-top:.5px solid var(--line);justify-content:space-around;align-items:flex-start}
+ #nav button{flex:1;flex-direction:column;justify-content:center;gap:2px;font-size:10px;font-weight:500;height:50px;border-radius:10px}
+ #nav .wo{display:none}
+ .app[data-scr=voice]{--navh:0px}
+ .app[data-scr=voice] #nav{display:none}
+ .body{padding-bottom:24px}
+ .fab{bottom:20px}
+}
+@media (min-width:900px){
+ :root{--navw:232px}
+ .app{max-width:1120px}
+ #nav{left:0;top:0;bottom:0;width:var(--navw);flex-direction:column;gap:2px;padding:26px 12px;border-right:.5px solid var(--line)}
+ #nav .nb{display:block;font-weight:600;letter-spacing:.5em;font-size:15px;padding:4px 12px 22px;color:var(--ink)}
+ #nav button{gap:10px;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500;text-align:left;width:100%}
+ #nav button:hover{background:rgba(255,154,31,.08)}
+ #nav button.on{background:rgba(255,154,31,.2);color:#fff}
+ #nav button.on .ic{color:var(--ac)}
+ #nav .mo{display:none}
+ .top>.rnd:first-child{visibility:hidden}
+ .scr>*:not(.fab){width:100%;max-width:780px;margin-left:auto;margin-right:auto}
+}
+</style>
 <div class="app" id="app" data-state="idle">
   <section class="scr on" id="s-home"></section>
   <section class="scr" id="s-chat"></section>
@@ -176,14 +220,15 @@ if(window.claude)return;
 const SS=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* ---- voice out (browser voices, male preferred) ---- */
-const PREF=['Daniel','Aaron','Alex','Arthur','Oliver','Rishi','Fred','Gordon','Tom'];
-const voices=()=>((SS&&SS.getVoices())||[]).filter(v=>/^en/i.test(v.lang));
-const pick=uri=>{const vs=voices();let v=vs.find(x=>x.voiceURI===uri);if(v)return v;for(const p of PREF){v=vs.find(x=>x.name.includes(p));if(v)return v}return vs[0]||null};
+const PREF=['Daniel','Aaron','Evan','Nathan','Arthur','Oliver','Gordon','Fred','Alex','Rishi','Tom'];
+const score=v=>{let s=0;if(/premium|enhanced/i.test(v.name+v.voiceURI))s+=20;const i=PREF.findIndex(p=>v.name.includes(p));if(i>=0)s+=12-i;if(/^en[-_](GB|US|AU)/i.test(v.lang))s+=1;return s};
+const voices=()=>((SS&&SS.getVoices())||[]).filter(v=>/^en/i.test(v.lang)).sort((a,b)=>score(b)-score(a));
+const pick=uri=>{const vs=voices();return vs.find(x=>x.voiceURI===uri)||vs[0]||null};
 const cbs=[];const emit=s=>cbs.forEach(f=>{try{f({state:s})}catch(e){}});
 const tts=SS?{
  listVoices:()=>voices().map(v=>({id:v.voiceURI,name:v.name+' ('+v.lang+')'})),
  defaultId:()=>{const v=pick('');return v?v.voiceURI:''},
- speak(text,o){o=o||{};return new Promise((res,rej)=>{SS.cancel();const u=new SpeechSynthesisUtterance(text);const v=pick(o.voice||'');if(v){u.voice=v;u.lang=v.lang}u.rate=o.rate||1;u.pitch=.85;
+ speak(text,o){o=o||{};return new Promise((res,rej)=>{SS.cancel();const u=new SpeechSynthesisUtterance(text);const v=pick(o.voice||'');if(v){u.voice=v;u.lang=v.lang}u.rate=o.rate||1;u.pitch=.95;
   u.onstart=()=>emit('speaking');u.onboundary=()=>{try{window.kyleBeat&&window.kyleBeat()}catch(e){}};u.onend=()=>{emit('idle');res()};
   u.onerror=e=>{emit('idle');(e.error==='canceled'||e.error==='interrupted')?res():rej({code:e.error})};SS.speak(u)})},
  stop(){SS.cancel();emit('idle')},onState(f){cbs.push(f)}}:null;
@@ -199,8 +244,17 @@ const dict=SR?{
   rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')rej({code:'not_granted'})};
   try{rec.start()}catch(err){rej({code:'error'})}})},
  stop(){return new Promise(res=>{if(rec){const p=rec.onend;rec.onend=()=>{if(p)p();res()};try{rec.stop()}catch(e){res()}}else res()})}}:null;
-/* ---- demo brain (scripted, no AI) ---- */
+/* ---- built-in offline brain ---- */
+function tidyLocal(q){try{const a=JSON.parse(q.slice(q.indexOf('[',8)));const seen=new Set(),o=[];for(const x of a){const k=x.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();if(!seen.has(k)){seen.add(k);o.push(x)}}return JSON.stringify(o)}catch(e){return '[]'}}
+function digestLocal(q){const g={};q.split('\n').forEach(l=>{const m=l.match(/^([A-Za-z' ()0-9]+): (.*)$/);if(m)g[m[1]]=m[2]});const h=new Date().getHours(),nm=(q.match(/for ([^.]+?)\. It is/)||[])[1];
+ const out=[(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+(nm&&nm!=='the user'?', '+nm:'')+'.'];const has=k=>g[k]&&g[k]!=='none';
+ if(has('TASKS OVERDUE'))out.push('Overdue: '+g['TASKS OVERDUE']+'.');if(has('TASKS DUE TODAY'))out.push('Due today: '+g['TASKS DUE TODAY']+'.');
+ if(has("TODAY'S PRIORITIES"))out.push('Your priorities are '+g["TODAY'S PRIORITIES"]+'.');if(has('TASKS COMING UP (3 days)'))out.push('Coming up: '+g['TASKS COMING UP (3 days)']+'.');
+ if(has('DOCUMENTS EXPIRING (60 days)'))out.push('Documents to watch: '+g['DOCUMENTS EXPIRING (60 days)']+'.');
+ return out.length>1?out.join(' '):out[0]+' Nothing urgent is on your list today.'}
 function demoReply(q,mem,tasks){
+ if(q.startsWith('[[DIGEST]]'))return digestLocal(q);
+ if(q.startsWith('[[TIDY]]'))return tidyLocal(q);
  const s=q.toLowerCase();let m;
  if((m=q.match(/(?:my name is|call me)\s+([A-Za-z][\w'-]{1,20})/i)))return 'A pleasure, '+m[1]+". I'll remember that.\n[[name: "+m[1]+"]]\n[[remember: User's name is "+m[1]+']]';
  if((m=q.match(/(?:remind me to|add (?:a )?task(?: to)?|add to my tasks)\s+(.{3,100})/i))){let t=m[1].replace(/[.!]+$/,''),w='none';const x=t.match(/\b(today|tomorrow)\s*$/i);if(x){w=x[1].toLowerCase();t=t.replace(/\s*\b(today|tomorrow)\s*$/i,'')}t=t.replace(/^(to\s+)/i,'');return 'Done. I have added it to your tasks.\n[[task: '+t+' | '+w+']]'}
@@ -210,10 +264,10 @@ function demoReply(q,mem,tasks){
  if(/plan my day/.test(s))return "Happy to. Three quick questions: what are your fixed meetings, what is the one thing that must get done today, and when do you want to stop? Once I am connected to your calendar I will pull this myself.";
  if(/marketing action plan|action plan/.test(s))return "Here is the skeleton I would start from:\n- Objectives and targets for the year\n- Audience segments and key markets\n- Channels: social, PR, email, paid, partners\n- Campaign and events calendar\n- F&B and room promotions\n- Budget and owners\n- KPIs and monthly review\nOnce I can read your files, I will fill it from your past plans and data.";
  if(/email/.test(s)&&/draft|write/.test(s))return 'Certainly. Who is it for, what is the goal, and what tone: formal, friendly or firm?';
- if(/brief me|what can you do/.test(s))return 'Right now I am in demo mode: I can show the interface, speak, listen and keep a small memory. Real reasoning switches on once I am connected to Claude. Next on the list: your calendar, mail and files.';
+ if(/brief me|what can you do/.test(s))return 'Right now I am running offline: I can show the interface, speak, listen and keep a small memory. Real reasoning switches on once I am connected to Claude. Next on the list: your calendar, mail and files.';
  if(/^(hi|hello|hey|good (morning|evening|afternoon))\b/.test(s))return 'At your service.';
  if(/thank/.test(s))return 'Always a pleasure.';
- return 'I heard: "'+q.slice(0,80)+'". In demo mode I only handle a few requests. Try "Plan my day", "Marketing action plan", or tell me your name.'}
+ return 'I heard: "'+q.slice(0,80)+'". Offline, I only handle a few requests. Try "Plan my day", "Marketing action plan", or tell me your name.'}
 async function sample(input,o){o=o||{};
  const last=input[input.length-1].content;const sys=input[0].content;
  const mt=(sys.split('MEMORY:\n')[1]||'').split('\n').filter(x=>x.startsWith('- ')).map(x=>x.slice(2));
@@ -304,7 +358,7 @@ const lab=(t,el)=>{const w=h('div');w.append(h('span','lab',t),el);return w};
 
 /* ---------- router ---------- */
 const R={};const ORB={o:null};let stack=['home'],cur='home';
-function show(n,o){if(ORB.v&&n!=='voice')ORB.v.stop();document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));cur=n;if(ORB.o&&n!=='home')ORB.o.stop();if(R[n])R[n](o)}
+function show(n,o){if(ORB.v&&n!=='voice')ORB.v.stop();$('app').dataset.scr=n;document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));cur=n;if(ORB.o&&n!=='home')ORB.o.stop();if(R[n])R[n](o);navSync()}
 function go(n,o){if(stack[stack.length-1]!==n)stack.push(n);show(n,o)}
 function back(){if(stack.length>1)stack.pop();show(stack[stack.length-1])}
 function refresh(){if(cur!=='chat'&&cur!=='voice'&&R[cur])R[cur]();updBell()}
@@ -420,7 +474,7 @@ async function send(raw,o){
  if(cur==='voice')updVoice()}
 
 function initCaps(){
- use('sample').then(s=>{sample=s;if(s&&s.demo)document.querySelectorAll('.demo').forEach(e=>e.hidden=false)});
+ use('sample').then(s=>{sample=s});
  use('tts').then(t=>{tts=t;if(!t)return;try{t.onState(({state})=>{if(state==='speaking')setState('speaking');else if(state==='idle'&&!busy&&$('app').dataset.state!=='listening')setState('idle')})}catch(e){}});
  use('dictation').then(d=>{dict=d;if(!d)return;
   d.onPartial(({text})=>{if(dmode==='voice'){vText=(base?base+' ':'')+text;updVoice()}else{$('cinp').value=(base?base+' ':'')+text;growC()}});
@@ -435,6 +489,14 @@ function micStart(mode){if(!dict){toast('Dictation is not available here');retur
  if(tts&&tts.stop)tts.stop();dmode=mode;autoSendDone=false;base=mode==='chat'?$('cinp').value.trim():'';vText='';vReply='';
  dict.start().catch(e=>{if(e&&e.code==='not_granted')toast('Microphone permission was declined')});return true}
 function growC(){const i=$('cinp');if(!i)return;i.style.height='40px';i.style.height=Math.min(i.scrollHeight,110)+'px'}
+
+async function tidyMemory(){const m=list('memory');if(m.length<2)return 0;
+ try{const res=await sample([{role:'user',content:'[[TIDY]]Merge duplicate or overlapping facts in this list. Keep every distinct fact, keep wording short, never invent anything. Reply with ONLY a JSON array of strings.\n'+JSON.stringify(m.map(x=>x.text))}],{cache:false,modelTier:'default'});
+  const mm=String(res&&res.text||'').match(/\[[\s\S]*\]/);if(!mm)return -1;
+  const arr=JSON.parse(mm[0]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.replace(/\s+/g,' ').trim().slice(0,200));
+  if(!arr.length||arr.length>=m.length)return 0;
+  const keep=new Set(arr.map(x=>x.toLowerCase()));for(const x of m){if(!keep.has(x.text.toLowerCase()))await del(x.id)}
+  for(const t of arr)await addMemory(t);return m.length-list('memory').length}catch(e){return -1}}
 
 /* ---------- shared pieces ---------- */
 const ck=(on,fn)=>{const b=btn('ck'+(on?' on':''),e=>{e.stopPropagation();fn()});if(on)b.append(icon('tick'));b.setAttribute('aria-label','Toggle done');return b};
@@ -474,13 +536,13 @@ function memorySheet(){sheet('Memory',b=>{const L=h('div');L.style.cssText='disp
  const draw=()=>{L.replaceChildren();const m=list('memory').sort((a,b)=>a.at-b.at);if(!m.length)L.append(h('div','empty','Nothing yet. Tell Kyle about yourself, or add a fact below.'));
   m.forEach(x=>L.append(h('div','mi',h('span','',x.text),btn('', async()=>{await del(x.id);draw()},'×'))))};draw();
   const i=inp('Teach Kyle something…','');
-  b.append(h('p','p','What Kyle has learned about you. Delete anything you do not want kept.'),L,h('div','rowb',i,btn('btn go',async()=>{const v=i.value;i.value='';if(await addMemory(v))draw()},'Add')))})}
+  b.append(h('p','p','What Kyle has learned about you. Delete anything you do not want kept.'),L,h('div','rowb',i,btn('btn go',async()=>{const v=i.value;i.value='';if(await addMemory(v))draw()},'Add')),btn('btn',async e=>{const bt=e.currentTarget;bt.disabled=true;bt.textContent='Tidying…';const r=await tidyMemory();bt.disabled=false;bt.textContent='Tidy memory';toast(r<0?'Could not tidy right now':r===0?'Already tidy':r+' duplicates merged');draw()},'Tidy memory'))})}
 function privacySheet(){sheet('Privacy & Security',b=>{
  b.append(h('p','p','Your tasks, notes, vault entries, memories and settings are stored in '+STORE_MODE()+'.'),
-  h('p','p',sample&&sample.demo?'This is the demo version: nothing you type leaves your phone.':'When you chat, Kyle sends your message, your memories, your open task titles and today’s priorities to Claude so it can answer. Notes and vault entries are never sent.'),
-  h('p','p','Kyle cannot read your files, email or calendar yet. When that is added, it will ask before reading or sending anything.'),
+  h('p','p',sample&&sample.demo?'In this version everything stays on your phone and nothing you type is sent anywhere.':'When you chat, Kyle sends your message, your memories, your open task titles and today’s priorities to Claude so it can answer. Notes and vault entries are never sent.'),
+  h('p','p','Kyle reads your Calendar and Gmail only when you tap Brief me on My Day, and only if the two switches there are on. He never sends or changes anything. Calendar titles and email subjects and snippets go to Claude to write the briefing.'),
   delBtn('Delete all my data',async()=>{for(const x of D.items.slice())await del(x.id);prefs={name:'',tone:'butler',msgs:0,voice:null,voiceOn:true};savePrefs();msgs=[];$('clog').replaceChildren();closeSheet();toast('All data deleted');show(cur)}))})}
-function aboutSheet(){sheet('About Kyle',b=>b.append(h('p','p','Kyle · version 1.1'),h('p','p','A personal AI assistant. '+(sample&&sample.demo?'This build runs in demo mode with scripted replies until it is connected to Claude.':'Replies are written by Claude.'))))}
+function aboutSheet(){sheet('About Kyle',b=>b.append(h('p','p','Kyle · version 1.1'),h('p','p','A personal AI assistant. '+(sample&&sample.demo?'This version runs offline with built-in replies, so it handles a limited set of requests.':'Replies are written by Claude.'))))}
 function personalSheet(){sheet('Personalization',b=>{
  const nm=inp('What should Kyle call you?',prefs.name);nm.onchange=()=>{prefs.name=nm.value.trim().slice(0,30);savePrefs()};
  const tone=sel([['butler','Calm butler'],['friendly','Warm and friendly'],['brief','Short and direct']],prefs.tone);tone.onchange=()=>{prefs.tone=tone.value;savePrefs()};
@@ -506,13 +568,12 @@ function buildHome(){const s=$('s-home');
  const dot=h('i','dotb');dot.id='bdot';dot.hidden=true;
  const bell=btn('rnd',alertsSheet,icon('bell'),dot);bell.setAttribute('aria-label','Alerts');
  const mn=btn('rnd',()=>go('settings'),icon('menu'));mn.setAttribute('aria-label','Settings');
- const dm=h('span','demo','DEMO');dm.hidden=true;
  const hero=h('div','hero');const cv=h('canvas');hero.append(cv);
  const g2=h('h2','','Good evening'),gp=h('p','','How can I help you today?');g2.id='greet';
  const tiles=h('div','tiles',[['calendar','My Day',()=>go('day')],['check','Tasks',()=>go('tasks',{tab:'tasks'})],['layers','Projects',()=>go('tasks',{tab:'projects'})],['note','Notes',()=>go('notes')],['plane','Travel',()=>go('travel')],['heart','Health',()=>go('soon',{name:'Health'})],['chart','Finance',()=>go('soon',{name:'Finance'})],['grid','More',()=>go('more')]].map(([i,l,fn])=>btn('tile',fn,icon(i),l)));
  const pill=h('div','pill',btn('pw',()=>{go('voice');micStart('voice')},icon('wave')),btn('pt',()=>go('chat',{focus:1}),'Ask Kyle anything…'),btn('pm',()=>{go('voice');micStart('voice')},icon('mic')));
  pill.firstChild.setAttribute('aria-label','Voice mode');pill.lastChild.setAttribute('aria-label','Talk to Kyle');
- s.append(top(mn,h('div','brand',h('b','','KYLE'),h('small','','YOUR PERSONAL AI'),dm),bell),hero,h('div','greet',h('i'),h('div','',g2,gp)),tiles,pill);
+ s.append(top(mn,h('div','brand',h('b','','KYLE'),h('small','','YOUR PERSONAL AI')),bell),hero,h('div','greet',h('i'),h('div','',g2,gp)),tiles,pill);
  orb=makeOrb(cv);ORB.o=orb}
 R.home=()=>{const hr=new Date().getHours();$('greet').textContent=(hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+(prefs.name?', '+prefs.name:'');updBell();if(orb){orb.draw();orb.start()}};
 
@@ -553,14 +614,18 @@ const seg=(tabs,cur2,fn)=>h('div','seg',tabs.map(([v,l])=>btn(v===cur2?'on':'',(
 const fab=fn=>{const b=btn('fab',fn,icon('plus'));b.setAttribute('aria-label','Add');return b};
 const soonRow=(i,t,s,fn)=>btn('row',fn,h('span','ri',icon(i)),h('div','rt',h('b','',t),h('span','',s)),h('span','rc',icon('chev')));
 
-R.day=()=>{const t=today(),T=list('task').filter(x=>!x.done&&x.due&&x.due<=t).sort((a,b)=>a.due<b.due?-1:1);
+R.day=()=>{const schedBox=h('div','card',h('div','empty','Checking your calendar…'));const t=today(),T=list('task').filter(x=>!x.done&&x.due&&x.due<=t).sort((a,b)=>a.due<b.due?-1:1);
  const pr=list('prio').sort((a,b)=>a.at-b.at);
  const pl=h('div');pr.forEach(p=>pl.append(h('div','trow'+(p.done?' done':''),ck(p.done,()=>put(Object.assign({},p,{done:!p.done}))),h('div','tt',h('b','',p.title)),btn('rc',e=>{e.stopPropagation();del(p.id)},icon('trash')))));
  const ni=inp('Add a priority…','');const add=async()=>{const v=ni.value.trim();if(!v)return;ni.value='';await put({kind:'prio',id:nid('q'),title:v.slice(0,100),done:false,at:Date.now()})};ni.onkeydown=e=>{if(e.key==='Enter')add()};
  scr('day',top(backBtn(),h('span'),ph()),ttl('My Day',new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})),
-  body(h('div','lbl','Schedule'),h('div','card',h('div','empty','Your calendar is not connected yet, so Kyle cannot show meetings here.'),btn('btn',()=>go('integrations'),'Connect calendar')),
+  body(digestCard(),h('div','lbl','Schedule'),schedBox,
    h('div','lbl','Due today'),T.length?T.map(taskRow):h('div','empty','Nothing due. Add a task and set it for today.'),
-   h('div','lbl',"Today's priorities"),pl,h('div','rowb',ni,btn('btn go',add,'Add'))))};
+   h('div','lbl',"Today's priorities"),pl,h('div','rowb',ni,btn('btn go',add,'Add'))));if(prefs.dgCal!==false)fillSched(schedBox);else{schedBox.replaceChildren(h('div','empty','Calendar is switched off in the Morning Digest card above.'))}};
+async function fillSched(box){const c=await calEvents();box.replaceChildren();
+ if(c===null){box.append(h('div','empty',mcp?'Your calendar could not be read. Check that Google Calendar is connected in Claude.':'Calendar is available in the Claude app version of Kyle.'));return}
+ if(!c.list.length){box.append(h('div','empty',c.raw?'Calendar connected. Tap Brief me to hear today\u2019s meetings.':'No more meetings today.'));return}
+ c.list.forEach(e=>box.append(h('div','ev',h('b','',e.t),h('span','',e.title))))}
 let tTab='tasks';
 R.tasks=o=>{if(o&&o.tab)tTab=o.tab;const open=list('task').filter(x=>!x.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);const dn=list('task').filter(x=>x.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).slice(0,8);
  let c;
@@ -613,9 +678,63 @@ R.settings=()=>{const nm=prefs.name;scr('settings',top(backBtn(),h('span'),ph())
 R.more=()=>scr('more',top(backBtn(),h('span'),ph()),ttl('More'),body(soonRow('folder','Files & Vault','Important documents and expiry dates',()=>go('files')),soonRow('chart','Insights','Your productivity at a glance',()=>go('insights')),soonRow('grid','Integrations','Connect your apps',()=>go('integrations')),soonRow('sliders','Settings','Voice, memory and privacy',()=>go('settings'))));
 R.soon=o=>{const n=(o&&o.name)||'This';scr('soon',top(backBtn(),h('span'),ph()),ttl(n),body(h('div','card',h('p','p',n+' is not connected yet.'),h('p','p',n==='Health'?'When it is, Kyle can summarise your activity and sleep. Nothing is read without your permission.':'When it is, Kyle can summarise your spending and budgets. Nothing is read without your permission.')),btn('btn',()=>go('integrations'),'See integrations')))};
 
+
+/* ---------- navigation (iPhone tab bar / Mac sidebar) ---------- */
+const NAV=[['home','home','Home',['home']],['chat','chat','Chat',['chat','voice']],['day','calendar','My Day',['day']],['tasks','check','Tasks',['tasks']],['more','grid','More',['more','notes','travel','files','insights','integrations','settings','soon'],'mo'],['notes','note','Notes',['notes'],'wo'],['travel','plane','Travel',['travel'],'wo'],['files','folder','Files & Vault',['files'],'wo'],['insights','chart','Insights',['insights'],'wo'],['integrations','sliders','Integrations',['integrations'],'wo'],['settings','user','Settings',['settings'],'wo']];
+function buildNav(){const n=h('nav');n.id='nav';n.setAttribute('aria-label','Main');n.append(h('div','nb','KYLE'));
+ NAV.forEach(([id,ic,lb,sc,cl])=>{const b=btn(cl||'',()=>{stack=id==='home'?['home']:['home',id];show(id)},icon(ic),h('span','',lb));b.dataset.s=sc.join(' ');n.append(b)});$('app').append(n)}
+function navSync(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s.split(' ').includes(cur)))}
+
+/* ---------- morning digest (collect, then narrate; idea from OpenJarvis) ---------- */
+let mcp=null;
+async function initMcp(){try{mcp=await use('mcp')}catch(e){mcp=null}}
+async function mcpCall(srv,tool,input){if(!mcp)throw new Error('no mcp');const r=await mcp.callTool(srv,tool,input);return r&&r.payload!==undefined?r.payload:r}
+const clip=(x,n)=>{let s='';try{s=typeof x==='string'?x:JSON.stringify(x)}catch(e){}return s.length>n?s.slice(0,n):s};
+const lts=dt=>dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate())+'T'+pad(dt.getHours())+':'+pad(dt.getMinutes())+':'+pad(dt.getSeconds());
+function findArr(p){if(Array.isArray(p))return p;if(p&&typeof p==='object'){for(const k of['events','items','threads','results','messages']){if(Array.isArray(p[k]))return p[k]}for(const k of Object.keys(p)){if(Array.isArray(p[k]))return p[k]}}return null}
+async function calEvents(){if(!mcp)return null;
+ try{const n=new Date(),e=new Date(n);e.setHours(23,59,59,0);
+  const p=await mcpCall('Google Calendar','list_events',{startTime:lts(new Date(n.getFullYear(),n.getMonth(),n.getDate())),endTime:lts(e),orderBy:'startTime',pageSize:20});
+  const a=findArr(p);if(!a)return{raw:clip(p,3000),list:[]};
+  const list=a.map(x=>{const st=x&&x.start;const raw=st&&(st.dateTime||st.date)||(typeof st==='string'?st:'');let t='All day';if(raw&&raw.length>10){const dt=new Date(raw);if(!isNaN(dt))t=dt.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
+   return{t,title:String(x&&(x.summary||x.title||x.name)||'Event').slice(0,120)}});
+  return{list}}catch(e){return null}}
+async function mailSnips(){if(!mcp)return null;
+ try{const p=await mcpCall('Gmail','search_threads',{query:'is:unread in:inbox newer_than:1d',pageSize:10,view:'THREAD_VIEW_MINIMAL'});
+  const a=findArr(p);if(!a)return clip(p,2500);
+  return a.slice(0,10).map(x=>{const m=(x.messages&&x.messages[0])||x;return '- '+String(m.sender||x.sender||'').slice(0,60)+': '+String(x.subject||m.subject||'').slice(0,100)+' — '+String(x.snippet||m.snippet||'').slice(0,140)}).join('\n')}catch(e){return null}}
+async function digestCollect(){
+ const t=today(),parts=[],src=[];const T=list('task').filter(x=>!x.done);
+ const f=a=>a.map(x=>x.title+(x.due?' (due '+x.due+')':'')).join('; ')||'none';
+ parts.push('TASKS OVERDUE: '+f(T.filter(x=>x.due&&x.due<t)));
+ parts.push('TASKS DUE TODAY: '+f(T.filter(x=>x.due===t)));
+ parts.push('TASKS COMING UP (3 days): '+f(T.filter(x=>x.due>t&&x.due<=addDays(3))));
+ parts.push("TODAY'S PRIORITIES: "+(list('prio').filter(p=>!p.done).map(p=>p.title).join('; ')||'none'));
+ parts.push('DOCUMENTS EXPIRING (60 days): '+(list('vault').filter(v=>v.exp&&daysTo(v.exp)<=60).map(v=>v.title+(daysTo(v.exp)<0?' expired ':' expires ')+v.exp).join('; ')||'none'));
+ parts.push('TRIPS: '+(list('trip').filter(x=>!x.to||x.to>=t).map(x=>x.dest+(x.from?' from '+x.from:'')+(x.to?' to '+x.to:'')).join('; ')||'none'));
+ if(prefs.dgCal!==false){const c=await calEvents();if(c){src.push('Calendar');parts.push("TODAY'S CALENDAR: "+(c.list.length?c.list.map(x=>x.t+' '+x.title).join('; '):(c.raw||'no events')))}}
+ if(prefs.dgMail!==false){const m=await mailSnips();if(m!=null){src.push('Gmail');parts.push('UNREAD EMAIL (last 24h, newest first):\n'+(m||'none'))}}
+ return{text:parts.join('\n'),src}}
+const DG_SYS=()=>'[[DIGEST]]You are Kyle, a refined personal AI assistant. Write a spoken morning briefing for '+(prefs.name||'the user')+'. It is '+new Date().toLocaleString(undefined,{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.\nRULES:\n- Use ONLY facts in the collected data below. Never invent meetings, people, tasks or deadlines.\n- Omit any item type that has no data. Never mention missing or disconnected sources.\n- Order by importance: meetings today, overdue tasks, email that needs action, then upcoming items.\n- Plain spoken sentences. No markdown, no bullets, no emojis, no [[tags]].\n- At most 180 words. Open with a short greeting by time of day and the name. End after the last item with no offers.\n\nCOLLECTED DATA:\n';
+async function runDigest(){const c=await digestCollect();const res=await sample([{role:'user',content:DG_SYS()+c.text}],{cache:false,modelTier:'default'});
+ const txt=clean(res&&res.text||'').replace(/[*#_`>]/g,'').trim();return{text:txt,src:c.src}}
+let dgLast=null,dgBusy=false;
+function digestCard(){const box=h('div','dg');
+ const out=h('div','dtxt');const sub=h('div','dsub','Meetings, email and tasks in one spoken briefing.');
+ const o1=h('input');o1.type='checkbox';o1.checked=prefs.dgCal!==false;o1.onchange=()=>{prefs.dgCal=o1.checked;savePrefs()};
+ const o2=h('input');o2.type='checkbox';o2.checked=prefs.dgMail!==false;o2.onchange=()=>{prefs.dgMail=o2.checked;savePrefs()};
+ const opts=h('div','dopt',h('label','',o1,'Calendar'),h('label','',o2,'Gmail'));
+ const go1=btn('btn go',async()=>{if(dgBusy||!sample)return;dgBusy=true;go1.disabled=true;go1.textContent='Preparing…';setState('thinking');out.textContent='';
+   try{const r=await runDigest();dgLast=r;out.textContent=r.text||'Nothing to report right now.';sub.textContent=r.src.length?'Included: '+r.src.join(', ')+', tasks and documents.':'Based on your tasks and documents.';setState('idle');if(r.text&&tts&&prefs.voiceOn){speak(r.text)}}
+   catch(e){setState('idle');out.textContent='I could not prepare the briefing just now. Please try again.'}
+   dgBusy=false;go1.disabled=false;go1.textContent='Brief me again'},'Brief me');
+ const sp=tts?btn('btn',()=>{if(dgLast&&dgLast.text)speak(dgLast.text)},'Read aloud'):null;
+ if(dgLast){out.textContent=dgLast.text;go1.textContent='Brief me again'}
+ box.append(h('h3','','Morning Digest'),sub,opts,out,h('div','dbtns',go1,sp));return box}
+
 /* ---------- start ---------- */
 function start(d){d=d||{};msgs=Array.isArray(d.msgs)?d.msgs:[];
- buildHome();buildChat();buildVoice();initCaps();initStore();
+ buildNav();buildHome();buildChat();buildVoice();initCaps();initStore();initMcp();
  msgs.forEach(m=>bubble(m.role==='user'?'user':'kyle',m.text));
  if(d.draft)$('cinp').value=d.draft;
  show('home');updSpk()}
