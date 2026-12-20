@@ -230,8 +230,8 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 #sbody{padding:3px 3px 8px}
 #nav .cap{display:flex}
 @media (max-width:899px){
- :root{--navh:calc(82px + var(--sab))}
- #nav{left:0;right:0;bottom:0;height:var(--navh);padding:0 14px calc(var(--sab) + 10px);background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;gap:10px;align-items:flex-end;justify-content:center;pointer-events:none}
+ :root{--sabx:calc(var(--sab)*.35);--navh:calc(72px + 6px + var(--sabx))}
+ #nav{left:0;right:0;bottom:0;height:var(--navh);padding:0 14px calc(var(--sabx) + 6px);background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;gap:10px;align-items:flex-end;justify-content:center;pointer-events:none}
  #nav>*{pointer-events:auto}
  #nav .cap{flex:1;height:62px;padding:5px;border-radius:999px;border:.5px solid var(--glassb);background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.45)}
  #nav .cap button{flex:1;height:100%;flex-direction:column;justify-content:center;gap:1px;font-size:10px;font-weight:600;border-radius:999px}
@@ -244,6 +244,8 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
  #nav .cap{display:contents}#nav .rb{display:none}
  #nav{background:rgba(24,13,5,.5);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
 }
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);z-index:40;pointer-events:none;background:linear-gradient(#050302 60%,rgba(5,3,2,.0))}
+.cbar{margin-bottom:2px!important}.pill{margin-bottom:4px!important}
 </style>
 <div class="app" id="app" data-state="idle">
   <section class="scr on" id="s-home"></section>
