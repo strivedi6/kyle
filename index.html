@@ -198,6 +198,51 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
  .scr>*:not(.fab){width:100%;max-width:780px;margin-left:auto;margin-right:auto}
 }
 </style>
+<style>
+/* ---- iOS 27 Liquid Glass treatment (amber palette kept) ---- */
+:root{--glass:rgba(38,22,9,.5);--glassb:rgba(255,226,180,.18);--grp:rgba(255,236,214,.07);--sep:rgba(255,236,214,.12)}
+.rnd,#nav .cap,.cbar,.gx,.chip,.chip2{-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%)}
+.rnd,.gx{width:44px;height:44px;border:.5px solid var(--glassb);background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 8px 22px rgba(0,0,0,.4)}
+.ttl h1{font-size:34px;font-weight:700;letter-spacing:-.02em}.ttl p{font-size:15px}
+.card,.row,.trow{border:0;background:var(--grp);border-radius:22px}
+.row,.trow{position:relative;margin-bottom:12px;padding:12px 16px;min-height:56px}
+.row .rt b{font-size:17px;font-weight:500}.row .rt span{font-size:14px}
+.trow .tt b{font-size:17px;font-weight:500}.trow .tt span{font-size:14px}
+.row:has(+ .row),.trow:has(+ .trow){border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0}
+.row+.row,.trow+.trow{border-top-left-radius:0;border-top-right-radius:0}
+.row:has(+ .row)::after,.trow:has(+ .trow)::after{content:"";position:absolute;left:16px;right:0;bottom:0;height:.5px;background:var(--sep)}
+.row:not(:has(+ .row)),.trow:not(:has(+ .trow)){margin-bottom:14px}
+.tile{border:.5px solid var(--glassb);background:var(--grp);border-radius:22px}
+.seg{background:rgba(255,236,214,.08);border:0;padding:3px}
+.seg button.on{background:rgba(255,154,31,.3);box-shadow:inset 0 0 0 .5px rgba(255,190,110,.4);color:#fff}
+.in{border:0;background:rgba(255,236,214,.08);border-radius:14px}.in:focus{box-shadow:0 0 0 1.5px var(--ac)}
+.btn:not(.go){border:0;background:rgba(255,236,214,.1);color:var(--ac2)}
+.chip,.chip2{border:.5px solid var(--glassb);background:var(--glass)}
+.cbar{border:.5px solid var(--glassb);background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.35)}
+.m.user,.m.kyle{border-radius:22px}.m.user{border-bottom-right-radius:8px}.m.kyle{border:.5px solid var(--glassb);background:var(--grp);border-bottom-left-radius:8px}
+.sh{border-radius:38px 38px 0 0;background:rgba(24,13,5,.88);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:.5px solid var(--glassb);border-bottom:0;padding-top:8px}
+.grab{width:38px;height:5px;border-radius:3px;background:rgba(255,236,214,.3);margin:0 auto 10px}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.shh h3{margin:0;flex:1;text-align:center;font-size:17px}
+.gx{flex:none;border-radius:50%;display:grid;place-items:center;font-size:20px;color:var(--ac2)}.gx.ph{visibility:hidden}
+#sbody{padding:3px 3px 8px}
+#nav .cap{display:flex}
+@media (max-width:899px){
+ :root{--navh:calc(82px + var(--sab))}
+ #nav{left:0;right:0;bottom:0;height:var(--navh);padding:0 14px calc(var(--sab) + 10px);background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;gap:10px;align-items:flex-end;justify-content:center;pointer-events:none}
+ #nav>*{pointer-events:auto}
+ #nav .cap{flex:1;height:62px;padding:5px;border-radius:999px;border:.5px solid var(--glassb);background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.45)}
+ #nav .cap button{flex:1;height:100%;flex-direction:column;justify-content:center;gap:1px;font-size:10px;font-weight:600;border-radius:999px}
+ #nav .cap button .ic{font-size:23px}
+ #nav .cap button.on{background:rgba(255,154,31,.2);box-shadow:inset 0 0 0 .5px rgba(255,190,110,.35)}
+ #nav .rb{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#2a1300;background:linear-gradient(#ffb23f,#ff8a00);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 28px rgba(255,138,0,.4)}
+ .cbar{margin-bottom:6px}.pill{margin-bottom:8px}
+}
+@media (min-width:900px){
+ #nav .cap{display:contents}#nav .rb{display:none}
+ #nav{background:rgba(24,13,5,.5);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%)}
+}
+</style>
 <div class="app" id="app" data-state="idle">
   <section class="scr on" id="s-home"></section>
   <section class="scr" id="s-chat"></section>
@@ -213,7 +258,7 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
   <section class="scr" id="s-more"></section>
   <section class="scr" id="s-soon"></section>
 </div>
-<div class="ov" id="ov"><div class="shade" id="shade"></div><div class="sh" role="dialog"><h3 id="stitle"></h3><div id="sbody"></div></div></div>
+<div class="ov" id="ov"><div class="shade" id="shade"></div><div class="sh" role="dialog"><div class="grab"></div><div class="shh"><button type="button" class="gx" id="sx" aria-label="Close"></button><h3 id="stitle"></h3><span class="gx ph"></span></div><div id="sbody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 (()=>{
@@ -354,7 +399,7 @@ const STORE_MODE=()=>D.db?'your private Claude storage':'this phone';
 /* ---------- sheet ---------- */
 function sheet(title,build){$('stitle').textContent=title;const b=$('sbody');b.replaceChildren();build(b);$('ov').classList.add('open')}
 const closeSheet=()=>$('ov').classList.remove('open');
-$('shade').onclick=closeSheet;
+$('shade').onclick=closeSheet;$('sx').append(icon('x'));$('sx').onclick=closeSheet;
 const lab=(t,el)=>{const w=h('div');w.append(h('span','lab',t),el);return w};
 
 /* ---------- router ---------- */
@@ -682,9 +727,10 @@ R.soon=o=>{const n=(o&&o.name)||'This';scr('soon',top(backBtn(),h('span'),ph()),
 
 /* ---------- navigation (iPhone tab bar / Mac sidebar) ---------- */
 const NAV=[['home','home','Home',['home']],['chat','chat','Chat',['chat','voice']],['day','calendar','My Day',['day']],['tasks','check','Tasks',['tasks']],['more','grid','More',['more','notes','travel','files','insights','integrations','settings','soon'],'mo'],['notes','note','Notes',['notes'],'wo'],['travel','plane','Travel',['travel'],'wo'],['files','folder','Files & Vault',['files'],'wo'],['insights','chart','Insights',['insights'],'wo'],['integrations','sliders','Integrations',['integrations'],'wo'],['settings','user','Settings',['settings'],'wo']];
-function buildNav(){const n=h('nav');n.id='nav';n.setAttribute('aria-label','Main');n.append(h('div','nb','KYLE'));
- NAV.forEach(([id,ic,lb,sc,cl])=>{const b=btn(cl||'',()=>{stack=id==='home'?['home']:['home',id];show(id)},icon(ic),h('span','',lb));b.dataset.s=sc.join(' ');n.append(b)});$('app').append(n)}
-function navSync(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s.split(' ').includes(cur)))}
+function buildNav(){const n=h('nav');n.id='nav';n.setAttribute('aria-label','Main');n.append(h('div','nb','KYLE'));const cap=h('div','cap');
+ NAV.forEach(([id,ic,lb,sc,cl])=>{const b=btn(cl||'',()=>{stack=id==='home'?['home']:['home',id];show(id)},icon(ic),h('span','',lb));b.dataset.s=sc.join(' ');cap.append(b)});n.append(cap);
+ const vb=btn('rb',()=>{go('voice');micStart('voice')},icon('wave'));vb.setAttribute('aria-label','Talk to Kyle');n.append(vb);$('app').append(n)}
+function navSync(){document.querySelectorAll('#nav .cap button').forEach(b=>b.classList.toggle('on',b.dataset.s.split(' ').includes(cur)))}
 
 /* ---------- morning digest (collect, then narrate; idea from OpenJarvis) ---------- */
 let mcp=null;
